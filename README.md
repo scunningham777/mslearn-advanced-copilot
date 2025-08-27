@@ -11,6 +11,39 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
+## 🚀 Getting Started
+
+Follow these steps to run the Travel Weather API locally:
+
+1. **Install dependencies**  
+   Run the following command in your terminal:
+   ```sh
+   pip install -r requirements.txt
+   ```
+
+2. **Run the API server**  
+   Start the FastAPI server with:
+   ```sh
+   uvicorn main:app --reload
+   ```
+   The API will be available at [http://localhost:8000](http://localhost:8000).
+
+3. **Explore the API documentation**  
+   Open the interactive docs in your browser:
+   ```sh
+   $BROWSER http://localhost:8000/docs
+   ```
+
+4. **Run tests**  
+   To verify your setup, run:
+   ```sh
+   pytest
+   ```
+
+**Note:**  
+This project is designed to run in a dev container or Codespaces environment.  
+If you use Visual Studio Code, the recommended Python interpreter is `/home/vscode/venv/bin/python`.
+
 ## 💪🏽 Exercise
 The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
 

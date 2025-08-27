@@ -12,7 +12,6 @@ historical_data = join(current_dir, "weather.json")
 app = FastAPI()
 app.mount("/.well-known", StaticFiles(directory=wellknown_path), name="static")
 
-
 # load historical json data and serialize it:
 with open(historical_data, "r") as f:
     data = json.load(f)
@@ -21,6 +20,7 @@ with open(historical_data, "r") as f:
 def root():
     """
     Allows to open the API documentation in the browser directly instead of
+
     requiring to open the /docs path.
     """
     return RedirectResponse(url='/docs', status_code=301)
@@ -30,6 +30,9 @@ def root():
 def countries():
     return list(data.keys())
 
+@app.get('/countries/{country}/cities')
+def cities(country: str):
+    return list(data[country].keys())
 
 @app.get('/countries/{country}/{city}/{month}')
 def monthly_average(country: str, city: str, month: str):
